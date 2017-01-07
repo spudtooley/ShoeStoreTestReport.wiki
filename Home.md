@@ -47,3 +47,39 @@ All these issues appeared on Firefox, Chrome and Safari browsers (I was testing 
 15	There’s a ‘B Brian Atwood’ and a ‘Brian Atwood’ listed in the brands list.  This may or may not be correct; I’d have to check with the sales manager.
 
 16	The brand for each shoe listed is given as a link to a brands list page.  This seems like a nice feature, but is not a part of either of these user stories.
+
+### AUTOMATION APPROACH
+
+Initial note: I have been a Senior Manager or Manager in various roles since 1998.  During that time, while managing anywhere from 17-18 resources at each, across dozens of projects, I worked hard to step in as time allowed and try to trail blaze new ways of doing the work my team was doing, generally in the area of automation.  It was probably no more than 5% of my time, typically done because it let me get back to my development roots, which is what I did the first three years after leaving Georgia Tech in 1983.
+
+Bottom line: I don’t do automation every day.  My knowledge is very surface level in the technical details of implementation (although there’s nothing I haven’t been able to figure out in my career).  My knowledge is very high in recognizing how and what to automate, and finding creative ways to come to a solution.
+
+That said, this would be my approach.  Use the Page Object Model (POM) to define a HOME PAGE, a MONTHLY LISTINGS PAGE, and a BRAND LISTINGS PAGE.
+
+_HOME PAGE_
+
+The HOME link at the top of the page can be access via XPath (//*[@id='home_link_div']/a) and would reload the HOME PAGE.
+
+Red bar Menu: Access to each of these elements can be uniquely accessed by LinkText.  The month options would go to the MONTHLY LISTINGS PAGE, passing the selected month.
+
+The elements allowing entry of an email address are all part of id="remind_email_form". **Remind me of new shoes** can be accessed by label.  The **Email Address** box and the **Submit Query** button would provide further operations such as sendKeys and Submit and click, and would be identified by id.
+
+The elements allowing **Promotional Code** entry would be handled in a similar fashion.
+
+**Welcome to Shoe Store!** would be accessed by header level and **Pre-Order your shoes today** would be identified by legend tag.  Presence of these items and validation of the text would be done on both in various tests.
+
+**Choose a brand** would be accessed via label, and the **Select Brand** drop down has a unique id, as does the **Search Button**, which would provide a click option.  Selecting a brand would navigate to the _BRAND LISTINGS PAGE_.
+
+Once all this support for the page is in place, test cases would call the supporting methods for these elements and be abstracted away from the actual means to identify each element and implementation of the appropriate operational methods.
+
+Similar definition would be done for:
+_MONTHLY LISTINGS PAGE_
+_BRAND LISTINGS PAGE_
+
+Each page would have “isPresent” validations performed on all elements when the page is navigated to.
+
+### FINAL NOTE 
+
+Why am I giving you this instead of code?  I'd say "time", but I'd be lying.  The bottom line is I'm stuck with only my iMac at the moment, and I've never done development on it (only music), and I have been unable to get the various pieces (Selenium 3, Cucumber, Java 1.8, and Eclipse neon) to all play together like they did on my Windows laptop that died last year.  Even reverted to command line - and somehow kept losing the driver handle to Firefox there.
+
+Somehow, though, giving you this probably gives you an accurate picture of what I'd be bringing to your team: an understanding of what needs to be done, what will make tests less brittle, and how we can abstract away implementation from each test case.  But my technical implementation skills need to be dusted off and polished for a bit since I'm trying hard - and with a lot of passion - to make the transition from senior leadership back to my roots.
