@@ -58,9 +58,9 @@ That said, this would be my approach.  Use the Page Object Model (POM) to define
 
 _HOME PAGE_
 
-The HOME link at the top of the page can be access via XPath (//*[@id='home_link_div']/a) and would reload the HOME PAGE.
+The **HOME** link at the top of the page can be access via XPath (//*[@id='home_link_div']/a) and would reload the _HOME PAGE_.
 
-Red bar Menu: Access to each of these elements can be uniquely accessed by LinkText.  The month options would go to the MONTHLY LISTINGS PAGE, passing the selected month.
+Red bar Menu: Access to each of these elements can be uniquely accessed by LinkText.  The month options would go to the _MONTHLY LISTINGS PAGE_, passing the selected month.
 
 The elements allowing entry of an email address are all part of id="remind_email_form". **Remind me of new shoes** can be accessed by label.  The **Email Address** box and the **Submit Query** button would provide further operations such as sendKeys and Submit and click, and would be identified by id.
 
@@ -72,14 +72,15 @@ The elements allowing **Promotional Code** entry would be handled in a similar f
 
 Once all this support for the page is in place, test cases would call the supporting methods for these elements and be abstracted away from the actual means to identify each element and implementation of the appropriate operational methods.
 
-Similar definition would be done for:
-_MONTHLY LISTINGS PAGE_
-_BRAND LISTINGS PAGE_
+Similar definition would be done for _MONTHLY LISTINGS PAGE_ and _BRAND LISTINGS PAGE_.
 
 Each page would have “isPresent” validations performed on all elements when the page is navigated to.
 
 ### FINAL NOTE 
 
-Why am I giving you this instead of code?  I'd say "time", but I'd be lying.  The bottom line is I'm stuck with only my iMac at the moment, and I've never done development on it (only music), and I have been unable to get the various pieces (Selenium 3, Cucumber, Java 1.8, and Eclipse neon) to all play together like they did on my Windows laptop that died last year.  Even reverted to command line - and somehow kept losing the driver handle to Firefox there.
+Why am I giving you this instead of code?  I'd say "time", but I'd be lying.  The bottom line is I'm stuck with only my iMac at the moment, and I've never done development on it (only music), and I have been unable to get the various pieces (Selenium 3, Cucumber, Java 1.8, and Eclipse neon) to all play together like they did on my Windows laptop that died last year.  Even reverted to command line - and somehow kept losing the driver handle to Firefox there.  C'est la vie.
 
-Somehow, though, giving you this probably gives you an accurate picture of what I'd be bringing to your team: an understanding of what needs to be done, what will make tests less brittle, and how we can abstract away implementation from each test case.  But my technical implementation skills need to be dusted off and polished for a bit since I'm trying hard - and with a lot of passion - to make the transition from senior leadership back to my roots.
+Somehow, though, giving you this probably gives you an accurate picture of what I'd be bringing to your team: an understanding of what needs to be done, what will make tests less brittle, and how we can abstract away implementation from each test case.  But I make no bones about my technical implementation skills needing to be dusted off and polished a bit since I'm trying hard - and with a lot of passion - to make the transition from senior leadership back to my roots.
+
+Thanks for reading.
+Mike
